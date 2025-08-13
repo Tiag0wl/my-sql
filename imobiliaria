@@ -1,0 +1,95 @@
+/*drop database imobiliaria;*/
+create database imobiliaria;
+use imobiliaria;
+
+create table cidade(
+idCidade int not null primary key auto_increment,
+nomeCidade varchar(255) not null,
+uf varchar(2)
+);
+select*from cidade;
+
+alter table cidade add column id_cidade int not null auto_increment first, add primary key(idCidade);
+alter table cidade add column regiao varchar(30);
+update cidade set regiao = case when nomeCidade = 'erechim' then 'norte' when nomeCidade = 'chapeco' then 'oeste' else 'diversos' end;
+
+create table imovel (
+	idImovel int not null primary key auto_increment,
+    descricao varchar(255),
+    tipoImovel varchar(255),
+    estado varchar(255),
+    endereco varchar(255),
+    CEP varchar(9)
+);
+drop table imovel;
+desc imovel;
+
+create table pessoas(
+idPessoa int not null primary key auto_increment,
+nomePessoa varchar(255),
+idadePessoa int,
+endereco varchar(255),
+CEP varchar(255),
+tipo varchar(255),
+CPF varchar(11) not null,
+telefone varchar(255)
+);
+
+drop table pessoas;
+
+alter table pessoas change column endereco idCidade int not null,
+add constraint cidade_idCidade_fk foreign key (idCidade) references cidade (nomeCidade);
+desc pessoas;
+select * from pessoas;
+
+create table contrato (
+idContrato int not null primary key auto_increment,
+idImovel int not null,
+constraint imovel_idImovel foreign key(idImovel) references imovel(idImovel),
+idInquilino int not null,
+idPessoa int not null,
+constraint pessoas_idPessoa foreign key(idPessoa) references pessoas(idPessoa), 
+numeroContrato int,
+dataContrato date,
+alugelValor double,
+vencimentoDia int(2),
+periodoaluguel int(2)
+);
+drop table contrato;
+
+
+insert into cidade ( nomeCidade, UF ) values ('erechim','RS');
+insert into cidade ( nomeCidade, UF ) values ('chapeco','SC');
+insert into cidade ( nomeCidade, UF ) values ('passo fundo','RS');
+insert into cidade ( nomeCidade, UF ) values ('campinas','RS');
+insert into cidade ( nomeCidade, UF ) values ('goiania','GO');
+select*from cidade;
+select*from cidade where idCidade=1;
+
+insert into imovel ( descricao, tipoImovel, estado, CEP ) values ('casa rosa','casa','novo','99708-160');
+insert into imovel ( descricao, tipoImovel, estado, CEP ) values ('casa verde','casa','velho','99708-160');
+insert into imovel ( descricao, tipoImovel, estado, CEP ) values ('apartamento rosa','apartamento','novo','99708-160');
+select*from imovel;
+select *from imovel where descricao = 'casa';
+select descricao from imovel where descricao = 'apartamento';
+
+insert into pessoas ( nomePessoa, idadePessoa, CEP, tipo, CPF, telefone) values ('Tiago Hammes', '16','99708-160', 'juridica', '03504547014', '54 99693-4556');
+insert into pessoas ( nomePessoa, idadePessoa, CEP, tipo, CPF, telefone ) values ('Riciery Pedo', '16','99708-160', 'fisica', '05406537109','54 99932-4856');
+insert into pessoas ( nomePessoa, idadePessoa, CEP, tipo, CPF, telefone ) values ('Andre Macio', '17','99708-160', 'juridica', '05404547364','54 997832-4596');
+insert into pessoas ( nomePessoa, idadePessoa, CEP, tipo, CPF, telefone ) values ('Erika Marola', '16','99708-160', 'fisica', '03987427014','54 99612-1284');
+insert into pessoas ( nomePessoa, idadePessoa, CEP, tipo, CPF, telefone ) values ('Eloisa Bolas', '16','99708-160', 'juridica', '03504098442','54 993932-5766');
+select*from pessoas;
+desc pessoas;
+/*delete from pessoas where idPessoa = 1;*/
+
+select * from pessoas where idPessoa=1;
+
+select * from pessoas where 3 in (idPessoa);
+
+select * from pessoas where idPessoa between 3 and 5;
+
+select * from pessoas where idPessoa=1 or idPessoa=3;
+
+select * from pessoas where tipo='fisica' and idPessoa=2;
+
+select * from pessoas where nomePessoa like 'E%';
